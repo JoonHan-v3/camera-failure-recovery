@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Camera Failure and Recovery Poster</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+body{margin:0} x-dc{display:block} @page{size:2000px 3750px;margin:0} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+</helmet>
+<div style="width: 2000px; height: 3750px; box-sizing: border-box; background: #f6f3ec; color: #1c1b18; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+<!-- HEADER -->
+<div style="background: #1c1b18; color: #f6f3ec; padding: 34px 48px 30px 48px; display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 1560px">
+<div style="font-size: 18px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #d9c9a3">ROB535 course project · nuScenes · three released camera-only 3D detectors</div>
+<div style="font-size: 22px; color: #e8e2d2">Max L Han · Papa Yaw Wireko Boampong · Jiachen Ni · Tim William Bense · Robotics, University of Michigan</div>
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 58px; font-weight: 700; line-height: 1.05; text-wrap: balance">Camera Failure and Recovery in Three Camera-Only 3D Detectors</div>
+<div style="font-size: 26px; line-height: 1.3; color: #e8e2d2">When a camera comes back online, does detection recover right away? We blacked out the front camera for 0.5–2 seconds and tracked how three detectors recovered while keeping their temporal memory intact.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; text-align: right; font-size: 20px; line-height: 1.35; color: #e8e2d2; white-space: nowrap">
+<div><b style="color: #ffffff">150</b> validation scenes · <b style="color: #ffffff">6,019</b> samples</div>
+<div><b style="color: #ffffff">3</b> outage durations · <b style="color: #ffffff">9</b> model–duration conditions</div>
+<div>Released checkpoints · no retraining</div>
+</div>
+</div>
+<!-- KEY FINDINGS -->
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: #e9e3d3; border-bottom: 2px solid #1c1b18">
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #c9c1ab">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 52px; font-weight: 700; line-height: 1">0.09 – 0.22</div>
+<div style="font-size: 20px; line-height: 1.3"><b>Every model loses front-region recall</b> while the camera is black; the loss grows with outage length and all 95% intervals exclude zero.</div>
+</div>
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #c9c1ab">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 52px; font-weight: 700; line-height: 1">≤ 0.05</div>
+<div style="font-size: 20px; line-height: 1.3"><b>Average recall recovers quickly:</b> Loss is within 0.05 at the first restored bin, except for SparseBEV and StreamPETR after 2 s outages (about 0.07).</div>
+</div>
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #c9c1ab">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 52px; font-weight: 700; line-height: 1">3.5 s <span style="font-size: 24px">SparseBEV</span></div>
+<div style="font-size: 20px; line-height: 1.3"><b>No sudden change as SparseBEV’s window clears:</b> SparseBEV has only clean keyframes by about 3.5 s. Recall has already recovered: the upper interval bound on loss stays below 0.015 from 3–4 s.</div>
+</div>
+<div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 52px; font-weight: 700; line-height: 1">43 – 77 %</div>
+<div style="font-size: 20px; line-height: 1.3"><b>of damaged events have incomplete follow-up across the three outage durations.</b> A half-second bin may have too few eligible objects or no sample. Some of these events still recover within the observed bins.</div>
+</div>
+</div>
+<!-- BODY -->
+<div style="flex-grow: 0; display: grid; grid-template-columns: 620px 620px 584px; column-gap: 40px; padding: 30px 48px 0 48px; min-height: auto; flex-shrink: 0">
+<!-- COLUMN 1 -->
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">Three detectors with different memory</div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 130px; font-size: 19px; line-height: 1.3; border: 1.5px solid #1c1b18; background: #fbf9f3">
+<div style="padding: 9px 12px; font-weight: 700; background: #e9e3d3">Detector</div>
+<div style="padding: 9px 12px; font-weight: 700; background: #e9e3d3">Temporal information</div>
+<div style="padding: 9px 12px; font-weight: 700; background: #e9e3d3">Clean val NDS</div>
+<div style="padding: 10px 12px; border-top: 1px solid #c9c1ab; display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; background: #1b9e77; display: inline-block; flex-shrink: 0"></span><b>SparseBEV</b></div>
+<div style="padding: 10px 12px; border-top: 1px solid #c9c1ab">Finite window: current keyframe + 7 previous keyframes</div>
+<div style="padding: 10px 12px; border-top: 1px solid #c9c1ab">0.556</div>
+<div style="padding: 10px 12px; border-top: 1px solid #c9c1ab; display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; background: #d95f02; display: inline-block; flex-shrink: 0"></span><b>StreamPETR</b></div>
+<div style="padding: 10px 12px; border-top: 1px solid #c9c1ab">Propagated object-centric memory (recurrent)</div>
+<div style="padding: 10px 12px; border-top: 1px solid #c9c1ab">0.537</div>
+<div style="padding: 10px 12px; border-top: 1px solid #c9c1ab; display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; background: #7570b3; display: inline-block; flex-shrink: 0"></span><b>BEVFormer</b></div>
+<div style="padding: 10px 12px; border-top: 1px solid #c9c1ab">Recurrent cached BEV representation (tiny)</div>
+<div style="padding: 10px 12px; border-top: 1px solid #c9c1ab">0.355</div>
+</div>
+<div style="font-size: 16px; line-height: 1.35; color: #4a463f">Clean scores are within ±0.010 of the released results, meeting our preset check. For SparseBEV, we checked NDS only; the release does not report mAP.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">The same outage for every model</div>
+<svg aria-label="Timeline: clean history, a black front camera outage of 0.5, 1 or 2 seconds starting at keyframe 6, then ten follow-up bins from 0.0 to 4.5 seconds after restoration" role="img" style="font-family: Inter, system-ui, sans-serif" viewbox="0 0 560 190" width="100%">
+<rect fill="#e4dfd3" height="44" stroke="#1c1b18" stroke-width="1.5" width="184" x="6" y="70"></rect>
+<text fill="#1c1b18" font-size="16" text-anchor="middle" x="98" y="97">clean history</text>
+<rect fill="#1c1b18" height="44" width="120" x="190" y="70"></rect>
+<text fill="#ffffff" font-size="15" font-weight="600" text-anchor="middle" x="250" y="89">camera black</text>
+<text fill="#ffffff" font-size="14" text-anchor="middle" x="250" y="106">d = 0.5 / 1 / 2 s</text>
+<rect fill="#dbe8f4" height="44" stroke="#1c1b18" stroke-width="1.5" width="240" x="310" y="70"></rect>
+<line stroke="#1c1b18" stroke-width="1" x1="334" x2="334" y1="70" y2="114"></line><line stroke="#1c1b18" stroke-width="1" x1="358" x2="358" y1="70" y2="114"></line><line stroke="#1c1b18" stroke-width="1" x1="382" x2="382" y1="70" y2="114"></line><line stroke="#1c1b18" stroke-width="1" x1="406" x2="406" y1="70" y2="114"></line><line stroke="#1c1b18" stroke-width="1" x1="430" x2="430" y1="70" y2="114"></line><line stroke="#1c1b18" stroke-width="1" x1="454" x2="454" y1="70" y2="114"></line><line stroke="#1c1b18" stroke-width="1" x1="478" x2="478" y1="70" y2="114"></line><line stroke="#1c1b18" stroke-width="1" x1="502" x2="502" y1="70" y2="114"></line><line stroke="#1c1b18" stroke-width="1" x1="526" x2="526" y1="70" y2="114"></line>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="322" y="134">0.0</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="430" y="134">2.0 s</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="538" y="134">4.5</text>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="430" y="162">10 recovery bins</text>
+<line stroke="#1c1b18" stroke-width="1.5" x1="190" x2="190" y1="36" y2="70"></line>
+<text fill="#1c1b18" font-size="15" font-weight="600" text-anchor="middle" x="190" y="18">t_start = CAM_FRONT time</text>
+<text dx="-8" fill="#1c1b18" font-size="14" text-anchor="end" x="190" y="34">of keyframe 6</text>
+<line stroke="#1c1b18" stroke-width="1.5" x1="310" x2="310" y1="44" y2="70"></line>
+<text fill="#1c1b18" font-size="15" font-weight="600" x="316" y="52">restoration</text>
+<text fill="#4a463f" font-size="15" text-anchor="middle" x="98" y="162">other 5 cameras untouched</text>
+</svg>
+<div style="font-size: 18px; line-height: 1.4">All runs use the same start time. Front-camera images in [t_start, t_start + d) are replaced with black <i>before</i> resize and normalisation. We checked every input: 168 / 326 / 635 images were blacked out for the three durations.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">Method</div>
+<div style="display: flex; flex-direction: column; gap: 7px; font-size: 19px; line-height: 1.35">
+<div><b>Region.</b> Objects within 50 m in CAM_FRONT's view; 2 m one-to-one matching on a single ego ground plane.</div>
+<div><b>Geometry correction.</b> After validation statistics were computed, we corrected matching from the tilted LiDAR XY plane to the ego plane; recalibrated pilot thresholds were unchanged.</div>
+<div><b>Operating point.</b> One score threshold per model, calibrated on pilot training scenes, never tuned on validation.</div>
+<div><b>Loss.</b> L = R<sub>clean</sub> − R<sub>outage</sub> on the same eligible objects, per 0.5 s bin after restoration.</div>
+<div><b>Event definitions.</b> Damaged if L &gt; 0.05 with ≥ 5 objects; recovery onset = first bin with L ≤ 0.05 whose next bin also qualifies.</div>
+<div><b>Memory.</b> Memory resets at the start of each scene, as in the released models. We leave it untouched during the outage and recovery.</div>
+<div><b>Uncertainty.</b> Paired complete-scene bootstrap, B = 10,000, one shared resample for all models and durations.</div>
+<div><b>Checks.</b> We independently rebuilt 64,350 table cells per model, checked run integrity, and reproduced a pilot outage exactly.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">Cost on an RTX 3060 (12 GB), batch 1</div>
+<div style="display: grid; grid-template-columns: 170px repeat(2, minmax(0, 1fr)); font-size: 19px; border: 1.5px solid #1c1b18; background: #fbf9f3">
+<div style="padding: 5px 12px; font-weight: 700; background: #e9e3d3">Model</div>
+<div style="padding: 5px 12px; font-weight: 700; background: #e9e3d3">Median latency (ms)</div>
+<div style="padding: 5px 12px; font-weight: 700; background: #e9e3d3">Peak GPU (MB)</div>
+<div style="padding: 5px 12px; border-top: 1px solid #c9c1ab">SparseBEV</div><div style="padding: 5px 12px; border-top: 1px solid #c9c1ab">190</div><div style="padding: 5px 12px; border-top: 1px solid #c9c1ab">2,652</div>
+<div style="padding: 5px 12px; border-top: 1px solid #c9c1ab">StreamPETR</div><div style="padding: 5px 12px; border-top: 1px solid #c9c1ab">79</div><div style="padding: 5px 12px; border-top: 1px solid #c9c1ab">375</div>
+<div style="padding: 5px 12px; border-top: 1px solid #c9c1ab">BEVFormer</div><div style="padding: 5px 12px; border-top: 1px solid #c9c1ab">131</div><div style="padding: 5px 12px; border-top: 1px solid #c9c1ab">617</div>
+</div>
+<div style="font-size: 16px; line-height: 1.35; color: #4a463f">Latency is the steady-state median per sample.</div></div></div>
+<!-- COLUMN 2 -->
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">A · Recall loss while the camera is black</div>
+<div style="display: flex; flex-direction: row; gap: 28px; font-size: 19px; align-items: center">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #1b9e77; display: inline-block; flex-shrink: 0"></span>SparseBEV</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #d95f02; display: inline-block; flex-shrink: 0"></span>StreamPETR</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #7570b3; display: inline-block; flex-shrink: 0"></span>BEVFormer</span>
+<span style="color: #4a463f; font-size: 17px">pooled loss, bars = 95% interval</span>
+</div>
+<svg aria-label="Grouped bar chart of pooled recall loss during the outage for each model and outage duration, with 95 percent intervals" role="img" style="font-family: Inter, system-ui, sans-serif" viewbox="0 0 600 262" width="100%">
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="224.0" y2="224.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="229.0">0.00</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="185.5" y2="185.5"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="190.5">0.05</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="147.1" y2="147.1"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="152.1">0.10</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="108.6" y2="108.6"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="113.6">0.15</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="70.2" y2="70.2"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="75.2">0.20</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="31.7" y2="31.7"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="36.7">0.25</text>
+<rect fill="#1b9e77" height="111.4" width="40" x="78.0" y="112.6"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="98.0" x2="98.0" y1="132.4" y2="92.8"></line><line stroke="#1c1b18" stroke-width="2" x1="93.0" x2="103.0" y1="132.4" y2="132.4"></line><line stroke="#1c1b18" stroke-width="2" x1="93.0" x2="103.0" y1="92.8" y2="92.8"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="98.0" y="86.8">0.14</text>
+<rect fill="#d95f02" height="71.2" width="40" x="125.0" y="152.8"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="145.0" x2="145.0" y1="171.4" y2="134.9"></line><line stroke="#1c1b18" stroke-width="2" x1="140.0" x2="150.0" y1="171.4" y2="171.4"></line><line stroke="#1c1b18" stroke-width="2" x1="140.0" x2="150.0" y1="134.9" y2="134.9"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="145.0" y="128.9">0.09</text>
+<rect fill="#7570b3" height="129.0" width="40" x="172.0" y="95.0"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="192.0" x2="192.0" y1="115.2" y2="73.6"></line><line stroke="#1c1b18" stroke-width="2" x1="187.0" x2="197.0" y1="115.2" y2="115.2"></line><line stroke="#1c1b18" stroke-width="2" x1="187.0" x2="197.0" y1="73.6" y2="73.6"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="192.0" y="67.6">0.17</text>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="145.0" y="250">0.5 s outage</text>
+<rect fill="#1b9e77" height="131.5" width="40" x="256.0" y="92.5"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="276.0" x2="276.0" y1="114.1" y2="71.1"></line><line stroke="#1c1b18" stroke-width="2" x1="271.0" x2="281.0" y1="114.1" y2="114.1"></line><line stroke="#1c1b18" stroke-width="2" x1="271.0" x2="281.0" y1="71.1" y2="71.1"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="276.0" y="65.1">0.17</text>
+<rect fill="#d95f02" height="90.7" width="40" x="303.0" y="133.3"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="323.0" x2="323.0" y1="150.5" y2="116.6"></line><line stroke="#1c1b18" stroke-width="2" x1="318.0" x2="328.0" y1="150.5" y2="150.5"></line><line stroke="#1c1b18" stroke-width="2" x1="318.0" x2="328.0" y1="116.6" y2="116.6"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="323.0" y="110.6">0.12</text>
+<rect fill="#7570b3" height="149.5" width="40" x="350.0" y="74.5"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="370.0" x2="370.0" y1="93.4" y2="54.3"></line><line stroke="#1c1b18" stroke-width="2" x1="365.0" x2="375.0" y1="93.4" y2="93.4"></line><line stroke="#1c1b18" stroke-width="2" x1="365.0" x2="375.0" y1="54.3" y2="54.3"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="370.0" y="48.3">0.19</text>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="323.0" y="250">1 s outage</text>
+<rect fill="#1b9e77" height="163.6" width="40" x="434.0" y="60.4"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="454.0" x2="454.0" y1="80.3" y2="40.6"></line><line stroke="#1c1b18" stroke-width="2" x1="449.0" x2="459.0" y1="80.3" y2="80.3"></line><line stroke="#1c1b18" stroke-width="2" x1="449.0" x2="459.0" y1="40.6" y2="40.6"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="454.0" y="34.6">0.21</text>
+<rect fill="#d95f02" height="114.4" width="40" x="481.0" y="109.6"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="501.0" x2="501.0" y1="127.8" y2="90.7"></line><line stroke="#1c1b18" stroke-width="2" x1="496.0" x2="506.0" y1="127.8" y2="127.8"></line><line stroke="#1c1b18" stroke-width="2" x1="496.0" x2="506.0" y1="90.7" y2="90.7"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="501.0" y="84.7">0.15</text>
+<rect fill="#7570b3" height="172.5" width="40" x="528.0" y="51.5"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="548.0" x2="548.0" y1="71.7" y2="29.5"></line><line stroke="#1c1b18" stroke-width="2" x1="543.0" x2="553.0" y1="71.7" y2="71.7"></line><line stroke="#1c1b18" stroke-width="2" x1="543.0" x2="553.0" y1="29.5" y2="29.5"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="548.0" y="23.5">0.22</text>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="501.0" y="250">2 s outage</text>
+<line stroke="#1c1b18" stroke-width="1.5" x1="56" x2="590" y1="224" y2="224"></line>
+</svg>
+<div style="font-size: 18px; line-height: 1.4">Recall on eligible front-region objects at each model's fixed operating point. Relative to clean recall, the models lose 29–79 % of what they otherwise detect. <b>StreamPETR loses least; BEVFormer most.</b></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">B · Recall after the camera returns</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; row-gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 20px; font-weight: 700">0.5 s outage</div>
+<svg aria-label="Pooled recall loss during and after a 0.5 second outage for three models with 95 percent bootstrap bands" role="img" style="font-family: Inter, system-ui, sans-serif" viewbox="0 0 305 250" width="100%">
+<line stroke="#1c1b18" stroke-width="1.3" x1="46" x2="298" y1="174.9" y2="174.9"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="179.9">0.00</text>
+<line stroke="#b3261e" stroke-dasharray="6 4" stroke-width="1.8" x1="46" x2="298" y1="143.5" y2="143.5"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="148.5">0.05</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="112.1" y2="112.1"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="117.1">0.10</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="80.8" y2="80.8"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="85.8">0.15</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="49.4" y2="49.4"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="54.4">0.20</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="18.0" y2="18.0"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="23.0">0.25</text>
+<line stroke="#1c1b18" stroke-dasharray="2 3" stroke-width="1.2" x1="96.0" x2="96.0" y1="14" y2="200"></line>
+<text fill="#1c1b18" font-size="13" font-weight="600" x="101.0" y="26">restored</text>
+<polygon fill="#1b9e77" fill-opacity="0.16" points="62.0,67.9 104.0,148.9 125.6,165.1 147.1,168.8 168.7,170.9 190.2,166.3 211.8,172.6 233.3,179.1 254.9,170.6 276.4,174.9 298.0,174.9 298.0,174.9 276.4,174.9 254.9,174.9 233.3,193.6 211.8,185.2 190.2,178.9 168.7,181.0 147.1,182.4 125.6,181.1 104.0,171.4 62.0,100.2"></polygon>
+<polygon fill="#d95f02" fill-opacity="0.16" points="62.0,102.2 104.0,150.8 125.6,165.8 147.1,170.5 168.7,171.8 190.2,166.5 211.8,170.0 233.3,176.5 254.9,170.9 276.4,172.1 298.0,171.5 298.0,181.9 276.4,181.4 254.9,186.8 233.3,190.0 211.8,183.2 190.2,179.8 168.7,184.8 147.1,182.7 125.6,183.8 104.0,174.0 62.0,132.0"></polygon>
+<polygon fill="#7570b3" fill-opacity="0.16" points="62.0,52.2 104.0,152.5 125.6,166.4 147.1,170.7 168.7,170.2 190.2,172.3 211.8,171.2 233.3,172.3 254.9,174.9 276.4,172.1 298.0,174.9 298.0,177.6 276.4,174.9 254.9,179.2 233.3,174.9 211.8,176.5 190.2,174.9 168.7,179.6 147.1,180.5 125.6,178.7 104.0,178.8 62.0,86.1"></polygon>
+<polyline fill="none" points="62.0,84.0 104.0,160.2 125.6,173.3 147.1,175.7 168.7,175.7 190.2,172.4 211.8,178.8 233.3,186.2 254.9,173.2 276.4,174.9 298.0,174.9" stroke="#1b9e77" stroke-linejoin="round" stroke-width="2.8"></polyline>
+<circle cx="62" cy="84.0" fill="#1b9e77" r="4.2"></circle><circle cx="104.0" cy="160.2" fill="#1b9e77" r="4.2"></circle>
+<polyline fill="none" points="62.0,116.8 104.0,162.8 125.6,174.9 147.1,176.6 168.7,178.2 190.2,173.2 211.8,176.5 233.3,183.0 254.9,179.0 276.4,176.6 298.0,176.5" stroke="#d95f02" stroke-linejoin="round" stroke-width="2.8"></polyline>
+<circle cx="62" cy="116.8" fill="#d95f02" r="4.2"></circle><circle cx="104.0" cy="162.8" fill="#d95f02" r="4.2"></circle>
+<polyline fill="none" points="62.0,69.6 104.0,166.3 125.6,172.4 147.1,175.7 168.7,174.9 190.2,174.1 211.8,174.1 233.3,174.1 254.9,176.6 276.4,174.0 298.0,175.7" stroke="#7570b3" stroke-linejoin="round" stroke-width="2.8"></polyline>
+<circle cx="62" cy="69.6" fill="#7570b3" r="4.2"></circle><circle cx="104.0" cy="166.3" fill="#7570b3" r="4.2"></circle>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="62" y="222">during</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="104.0" y="222">0</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="147.1" y="222">1</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="190.2" y="222">2</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="233.3" y="222">3</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="276.4" y="222">4</text>
+<text fill="#4a463f" font-size="13" text-anchor="middle" x="201.0" y="241">seconds after restoration</text></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 20px; font-weight: 700">1 s outage</div>
+<svg aria-label="Pooled recall loss during and after a 1 second outage for three models with 95 percent bootstrap bands" role="img" style="font-family: Inter, system-ui, sans-serif" viewbox="0 0 305 250" width="100%">
+<line stroke="#1c1b18" stroke-width="1.3" x1="46" x2="298" y1="174.9" y2="174.9"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="179.9">0.00</text>
+<line stroke="#b3261e" stroke-dasharray="6 4" stroke-width="1.8" x1="46" x2="298" y1="143.5" y2="143.5"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="148.5">0.05</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="112.1" y2="112.1"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="117.1">0.10</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="80.8" y2="80.8"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="85.8">0.15</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="49.4" y2="49.4"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="54.4">0.20</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="18.0" y2="18.0"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="23.0">0.25</text>
+<line stroke="#1c1b18" stroke-dasharray="2 3" stroke-width="1.2" x1="96.0" x2="96.0" y1="14" y2="200"></line>
+<text fill="#1c1b18" font-size="13" font-weight="600" x="101.0" y="26">restored</text>
+<polygon fill="#1b9e77" fill-opacity="0.16" points="62.0,50.2 104.0,136.7 125.6,162.4 147.1,166.8 168.7,163.8 190.2,169.7 211.8,173.2 233.3,170.8 254.9,173.0 276.4,174.9 298.0,174.9 298.0,174.9 276.4,174.9 254.9,178.6 233.3,184.4 211.8,191.4 190.2,184.4 168.7,181.3 147.1,185.5 125.6,180.0 104.0,162.2 62.0,85.2"></polygon>
+<polygon fill="#d95f02" fill-opacity="0.16" points="62.0,87.3 104.0,136.0 125.6,152.0 147.1,171.4 168.7,170.0 190.2,171.7 211.8,165.9 233.3,169.0 254.9,168.3 276.4,169.8 298.0,171.5 298.0,185.7 276.4,183.6 254.9,181.6 233.3,187.1 211.8,182.2 190.2,187.8 168.7,189.3 147.1,188.6 125.6,175.8 104.0,166.2 62.0,114.9"></polygon>
+<polygon fill="#7570b3" fill-opacity="0.16" points="62.0,36.4 104.0,143.9 125.6,163.0 147.1,161.2 168.7,171.0 190.2,170.0 211.8,167.4 233.3,173.3 254.9,173.1 276.4,174.9 298.0,173.1 298.0,178.7 276.4,179.1 254.9,178.9 233.3,179.9 211.8,174.9 190.2,178.3 168.7,179.0 147.1,174.9 125.6,180.9 104.0,171.4 62.0,68.4"></polygon>
+<polyline fill="none" points="62.0,67.6 104.0,149.7 125.6,171.6 147.1,175.7 168.7,172.4 190.2,177.3 211.8,182.2 233.3,177.4 254.9,175.7 276.4,174.9 298.0,174.9" stroke="#1b9e77" stroke-linejoin="round" stroke-width="2.8"></polyline>
+<circle cx="62" cy="67.6" fill="#1b9e77" r="4.2"></circle><circle cx="104.0" cy="149.7" fill="#1b9e77" r="4.2"></circle>
+<polyline fill="none" points="62.0,100.9 104.0,151.7 125.6,164.1 147.1,179.9 168.7,179.9 190.2,179.6 211.8,174.1 233.3,178.2 254.9,174.9 276.4,176.5 298.0,178.2" stroke="#d95f02" stroke-linejoin="round" stroke-width="2.8"></polyline>
+<circle cx="62" cy="100.9" fill="#d95f02" r="4.2"></circle><circle cx="104.0" cy="151.7" fill="#d95f02" r="4.2"></circle>
+<polyline fill="none" points="62.0,53.0 104.0,157.8 125.6,172.4 147.1,168.3 168.7,174.9 190.2,174.1 211.8,171.7 233.3,176.6 254.9,175.7 276.4,176.5 298.0,175.7" stroke="#7570b3" stroke-linejoin="round" stroke-width="2.8"></polyline>
+<circle cx="62" cy="53.0" fill="#7570b3" r="4.2"></circle><circle cx="104.0" cy="157.8" fill="#7570b3" r="4.2"></circle>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="62" y="222">during</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="104.0" y="222">0</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="147.1" y="222">1</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="190.2" y="222">2</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="233.3" y="222">3</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="276.4" y="222">4</text>
+<text fill="#4a463f" font-size="13" text-anchor="middle" x="201.0" y="241">seconds after restoration</text></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 20px; font-weight: 700">2 s outage</div>
+<svg aria-label="Pooled recall loss during and after a 2 second outage for three models with 95 percent bootstrap bands" role="img" style="font-family: Inter, system-ui, sans-serif" viewbox="0 0 305 250" width="100%">
+<line stroke="#1c1b18" stroke-width="1.3" x1="46" x2="298" y1="174.9" y2="174.9"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="179.9">0.00</text>
+<line stroke="#b3261e" stroke-dasharray="6 4" stroke-width="1.8" x1="46" x2="298" y1="143.5" y2="143.5"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="148.5">0.05</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="112.1" y2="112.1"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="117.1">0.10</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="80.8" y2="80.8"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="85.8">0.15</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="49.4" y2="49.4"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="54.4">0.20</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="46" x2="298" y1="18.0" y2="18.0"></line><text fill="#4a463f" font-size="14" text-anchor="end" x="40" y="23.0">0.25</text>
+<line stroke="#1c1b18" stroke-dasharray="2 3" stroke-width="1.2" x1="96.0" x2="96.0" y1="14" y2="200"></line>
+<text fill="#1c1b18" font-size="13" font-weight="600" x="101.0" y="26">restored</text>
+<polygon fill="#1b9e77" fill-opacity="0.16" points="62.0,25.3 104.0,110.1 125.6,147.7 147.1,157.3 168.7,150.2 190.2,174.1 211.8,163.7 233.3,166.3 254.9,168.4 276.4,174.9 298.0,174.9 298.0,174.9 276.4,174.9 254.9,177.5 233.3,180.1 211.8,185.0 190.2,192.2 168.7,174.9 147.1,178.1 125.6,170.2 104.0,148.9 62.0,57.7"></polygon>
+<polygon fill="#d95f02" fill-opacity="0.16" points="62.0,66.1 104.0,110.1 125.6,142.5 147.1,157.8 168.7,163.1 190.2,167.0 211.8,164.5 233.3,168.2 254.9,170.0 276.4,171.7 298.0,165.9 298.0,179.1 276.4,188.5 254.9,185.4 233.3,183.2 211.8,181.4 190.2,184.7 168.7,185.0 147.1,179.1 125.6,169.3 104.0,146.7 62.0,96.4"></polygon>
+<polygon fill="#7570b3" fill-opacity="0.16" points="62.0,16.3 104.0,135.4 125.6,158.1 147.1,168.2 168.7,170.9 190.2,176.4 211.8,170.9 233.3,174.9 254.9,172.4 276.4,172.5 298.0,172.5 298.0,177.3 276.4,177.2 254.9,177.4 233.3,180.5 211.8,179.1 190.2,185.6 168.7,178.9 147.1,180.2 125.6,182.3 104.0,173.7 62.0,50.6"></polygon>
+<polyline fill="none" points="62.0,41.4 104.0,129.9 125.6,159.1 147.1,167.8 168.7,162.7 190.2,183.2 211.8,174.0 233.3,173.3 254.9,173.2 276.4,174.9 298.0,174.9" stroke="#1b9e77" stroke-linejoin="round" stroke-width="2.8"></polyline>
+<circle cx="62" cy="41.4" fill="#1b9e77" r="4.2"></circle><circle cx="104.0" cy="129.9" fill="#1b9e77" r="4.2"></circle>
+<polyline fill="none" points="62.0,81.6 104.0,128.7 125.6,155.8 147.1,168.6 168.7,174.1 190.2,175.7 211.8,173.2 233.3,175.7 254.9,177.4 276.4,179.7 298.0,172.4" stroke="#d95f02" stroke-linejoin="round" stroke-width="2.8"></polyline>
+<circle cx="62" cy="81.6" fill="#d95f02" r="4.2"></circle><circle cx="104.0" cy="128.7" fill="#d95f02" r="4.2"></circle>
+<polyline fill="none" points="62.0,34.2 104.0,156.0 125.6,170.7 147.1,174.1 168.7,174.9 190.2,180.7 211.8,174.9 233.3,177.3 254.9,174.9 276.4,174.9 298.0,174.9" stroke="#7570b3" stroke-linejoin="round" stroke-width="2.8"></polyline>
+<circle cx="62" cy="34.2" fill="#7570b3" r="4.2"></circle><circle cx="104.0" cy="156.0" fill="#7570b3" r="4.2"></circle>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="62" y="222">during</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="104.0" y="222">0</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="147.1" y="222">1</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="190.2" y="222">2</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="233.3" y="222">3</text>
+<text fill="#1c1b18" font-size="14" text-anchor="middle" x="276.4" y="222">4</text>
+<text fill="#4a463f" font-size="13" text-anchor="middle" x="201.0" y="241">seconds after restoration</text></svg>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 12px; font-size: 18px; line-height: 1.3; padding: 8px 6px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 5px; background: #1b9e77; display: inline-block; flex-shrink: 0"></span>SparseBEV</div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 5px; background: #d95f02; display: inline-block; flex-shrink: 0"></span>StreamPETR</div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 5px; background: #7570b3; display: inline-block; flex-shrink: 0"></span>BEVFormer</div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 0; border-top: 3px dashed #b3261e; display: inline-block; flex-shrink: 0"></span>0.05 loss margin</div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 16px; background: #1b9e77; opacity: 0.25; display: inline-block; flex-shrink: 0"></span>95% bootstrap interval</div>
+<div style="color: #4a463f; font-size: 17px">Dots: during the outage and the first bin after restoration (0.0 s).</div>
+</div>
+</div>
+<div style="font-size: 18px; line-height: 1.4">Average recall loss is within 0.05 at the first restored bin, except after 2 s outages for SparseBEV (0.072) and StreamPETR (0.074). From 0.5 s onward, all losses stay within ±0.031. This measures recovery in recall. It does not establish that the model’s internal memory has returned to its clean-run state.</div>
+</div>
+</div>
+<!-- COLUMN 3 -->
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">C · Are missed objects detected again?</div>
+<div style="display: grid; grid-template-columns: 170px repeat(3, minmax(0, 1fr)); font-size: 20px; border: 1.5px solid #1c1b18; background: #fbf9f3">
+<div style="padding: 9px 12px; font-weight: 700; background: #e9e3d3">Detected again</div>
+<div style="padding: 9px 12px; font-weight: 700; background: #e9e3d3">0.5 s</div>
+<div style="padding: 9px 12px; font-weight: 700; background: #e9e3d3">1 s</div>
+<div style="padding: 9px 12px; font-weight: 700; background: #e9e3d3">2 s</div>
+<div style="padding: 9px 12px; border-top: 1px solid #c9c1ab; display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; background: #1b9e77; display: inline-block; flex-shrink: 0"></span>SparseBEV</div>
+<div style="padding: 9px 12px; border-top: 1px solid #c9c1ab">0.95</div><div style="padding: 9px 12px; border-top: 1px solid #c9c1ab">0.89</div><div style="padding: 9px 12px; border-top: 1px solid #c9c1ab">0.85</div>
+<div style="padding: 9px 12px; border-top: 1px solid #c9c1ab; display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; background: #d95f02; display: inline-block; flex-shrink: 0"></span>StreamPETR</div>
+<div style="padding: 9px 12px; border-top: 1px solid #c9c1ab">0.87</div><div style="padding: 9px 12px; border-top: 1px solid #c9c1ab">0.80</div><div style="padding: 9px 12px; border-top: 1px solid #c9c1ab">0.70</div>
+<div style="padding: 9px 12px; border-top: 1px solid #c9c1ab; display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; background: #7570b3; display: inline-block; flex-shrink: 0"></span>BEVFormer</div>
+<div style="padding: 9px 12px; border-top: 1px solid #c9c1ab">0.89</div><div style="padding: 9px 12px; border-top: 1px solid #c9c1ab">0.88</div><div style="padding: 9px 12px; border-top: 1px solid #c9c1ab">0.82</div>
+</div>
+<div style="font-size: 17px; line-height: 1.4; color: #4a463f">We tracked the same objects across the outage. The table shows the share detected again at the first later frame with a restored image, among objects missed during the outage but detected in both clean frames. This comparison falls in the 0.0 s bin for 132 / 124 / 115 of 150 events (0.5 / 1 / 2 s outages), and in the 0.5 s bin for the rest. We always compare distinct frames.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">D · How often does an outage hurt recall?</div>
+<svg aria-label="Grouped bar chart of the fraction of events with damage, for each model and outage duration, with 95 percent intervals" role="img" style="font-family: Inter, system-ui, sans-serif" viewbox="0 0 600 236" width="100%">
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="200.0" y2="200.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="205.0">0.00</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="155.0" y2="155.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="160.0">0.25</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="110.0" y2="110.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="115.0">0.50</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="65.0" y2="65.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="70.0">0.75</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="56" x2="590" y1="20.0" y2="20.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="48" y="25.0">1.00</text>
+<rect fill="#1b9e77" height="118.3" width="40" x="78.0" y="81.7"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="98.0" x2="98.0" y1="102.4" y2="62.0"></line><line stroke="#1c1b18" stroke-width="2" x1="93.0" x2="103.0" y1="102.4" y2="102.4"></line><line stroke="#1c1b18" stroke-width="2" x1="93.0" x2="103.0" y1="62.0" y2="62.0"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="98.0" y="56.0">0.66</text>
+<rect fill="#d95f02" height="87.4" width="40" x="125.0" y="112.6"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="145.0" x2="145.0" y1="133.5" y2="91.4"></line><line stroke="#1c1b18" stroke-width="2" x1="140.0" x2="150.0" y1="133.5" y2="133.5"></line><line stroke="#1c1b18" stroke-width="2" x1="140.0" x2="150.0" y1="91.4" y2="91.4"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="145.0" y="85.4">0.49</text>
+<rect fill="#7570b3" height="141.4" width="40" x="172.0" y="58.6"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="192.0" x2="192.0" y1="76.7" y2="42.2"></line><line stroke="#1c1b18" stroke-width="2" x1="187.0" x2="197.0" y1="76.7" y2="76.7"></line><line stroke="#1c1b18" stroke-width="2" x1="187.0" x2="197.0" y1="42.2" y2="42.2"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="192.0" y="36.2">0.79</text>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="145.0" y="226">0.5 s outage</text>
+<rect fill="#1b9e77" height="127.3" width="40" x="256.0" y="72.7"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="276.0" x2="276.0" y1="89.0" y2="56.7"></line><line stroke="#1c1b18" stroke-width="2" x1="271.0" x2="281.0" y1="89.0" y2="89.0"></line><line stroke="#1c1b18" stroke-width="2" x1="271.0" x2="281.0" y1="56.7" y2="56.7"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="276.0" y="50.7">0.71</text>
+<rect fill="#d95f02" height="101.8" width="40" x="303.0" y="98.2"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="323.0" x2="323.0" y1="115.9" y2="80.7"></line><line stroke="#1c1b18" stroke-width="2" x1="318.0" x2="328.0" y1="115.9" y2="115.9"></line><line stroke="#1c1b18" stroke-width="2" x1="318.0" x2="328.0" y1="80.7" y2="80.7"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="323.0" y="74.7">0.57</text>
+<rect fill="#7570b3" height="141.8" width="40" x="350.0" y="58.2"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="370.0" x2="370.0" y1="73.2" y2="44.4"></line><line stroke="#1c1b18" stroke-width="2" x1="365.0" x2="375.0" y1="73.2" y2="73.2"></line><line stroke="#1c1b18" stroke-width="2" x1="365.0" x2="375.0" y1="44.4" y2="44.4"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="370.0" y="38.4">0.79</text>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="323.0" y="226">1 s outage</text>
+<rect fill="#1b9e77" height="133.9" width="40" x="434.0" y="66.1"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="454.0" x2="454.0" y1="80.0" y2="52.7"></line><line stroke="#1c1b18" stroke-width="2" x1="449.0" x2="459.0" y1="80.0" y2="80.0"></line><line stroke="#1c1b18" stroke-width="2" x1="449.0" x2="459.0" y1="52.7" y2="52.7"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="454.0" y="46.7">0.74</text>
+<rect fill="#d95f02" height="113.8" width="40" x="481.0" y="86.2"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="501.0" x2="501.0" y1="101.7" y2="71.2"></line><line stroke="#1c1b18" stroke-width="2" x1="496.0" x2="506.0" y1="101.7" y2="101.7"></line><line stroke="#1c1b18" stroke-width="2" x1="496.0" x2="506.0" y1="71.2" y2="71.2"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="501.0" y="65.2">0.63</text>
+<rect fill="#7570b3" height="144.0" width="40" x="528.0" y="56.0"></rect>
+<line stroke="#1c1b18" stroke-width="2" x1="548.0" x2="548.0" y1="69.1" y2="44.0"></line><line stroke="#1c1b18" stroke-width="2" x1="543.0" x2="553.0" y1="69.1" y2="69.1"></line><line stroke="#1c1b18" stroke-width="2" x1="543.0" x2="553.0" y1="44.0" y2="44.0"></line>
+<text fill="#1c1b18" font-size="14" font-weight="600" text-anchor="middle" x="548.0" y="38.0">0.80</text>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="501.0" y="226">2 s outage</text>
+<line stroke="#1c1b18" stroke-width="1.5" x1="56" x2="590" y1="200" y2="200"></line>
+</svg>
+<div style="font-size: 18px; line-height: 1.4">Share of events (scene × duration with ≥ 5 eligible objects) whose own pooled loss exceeds 0.05. <b>StreamPETR has the lowest damage rate; SparseBEV and BEVFormer show no statistically detected difference.</b></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">E · Follow-up gaps leave many recoveries unconfirmed</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; column-gap: 12px; font-size: 18px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; background: #1b9e77; display: inline-block; flex-shrink: 0"></span>SparseBEV</div>
+<div style="display: flex; flex-direction: row; width: 93%; height: 36px; font-size: 17px; font-weight: 600; color: #1c1b18"><div style="flex: 63 1 0; background: #bfe0d3; display: flex; align-items: center; justify-content: center; border: 1px solid #1c1b18">63</div><div style="flex: 30 1 0; background: #ffffff; display: flex; align-items: center; justify-content: center; border: 1px solid #1c1b18; border-left: 0">30</div></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; background: #d95f02; display: inline-block; flex-shrink: 0"></span>StreamPETR</div>
+<div style="display: flex; flex-direction: row; width: 79%; height: 36px; font-size: 17px; font-weight: 600; color: #1c1b18"><div style="flex: 48 1 0; background: #bfe0d3; display: flex; align-items: center; justify-content: center; border: 1px solid #1c1b18">48</div><div style="flex: 1 1 0; background: #e8b4b0; border: 1px solid #1c1b18; border-left: 0"></div><div style="flex: 30 1 0; background: #ffffff; display: flex; align-items: center; justify-content: center; border: 1px solid #1c1b18; border-left: 0">30</div></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; background: #7570b3; display: inline-block; flex-shrink: 0"></span>BEVFormer</div>
+<div style="display: flex; flex-direction: row; width: 100%; height: 36px; font-size: 17px; font-weight: 600; color: #1c1b18"><div style="flex: 64 1 0; background: #bfe0d3; display: flex; align-items: center; justify-content: center; border: 1px solid #1c1b18">64</div><div style="flex: 36 1 0; background: #ffffff; display: flex; align-items: center; justify-content: center; border: 1px solid #1c1b18; border-left: 0">36</div></div>
+</div>
+<div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px 22px; font-size: 16px; color: #1c1b18">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #bfe0d3; border: 1px solid #1c1b18; display: inline-block; flex-shrink: 0"></span>recovery confirmed by 4 s</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #ffffff; border: 1px solid #1c1b18; display: inline-block; flex-shrink: 0"></span>unconfirmed: follow-up incomplete (censored)</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #e8b4b0; border: 1px solid #1c1b18; display: inline-block; flex-shrink: 0"></span>not recovered, follow-up complete (1 event)</span>
+</div>
+</div>
+<div style="font-size: 18px; line-height: 1.4">After 2 s outages, 93 / 79 / 100 events are damaged (SparseBEV / StreamPETR / BEVFormer). Recovery is unconfirmed in 32–39%: all but one have incomplete follow-up. The exception is one StreamPETR event with complete follow-up but no confirmed recovery. Across all durations, 209 of 210 damaged events with complete follow-up recover; these events are a selected subset.</div>
+</div>
+</div>
+</div>
+<!-- FAILURE MODES, QUALITATIVE, TAKEAWAYS -->
+<div style="padding: 30px 48px 0 48px; display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">F · Average recall misses part of the story</div>
+<div style="display: flex; flex-direction: row; gap: 28px; font-size: 19px; align-items: center"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #1b9e77; display: inline-block; flex-shrink: 0"></span>SparseBEV</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #d95f02; display: inline-block; flex-shrink: 0"></span>StreamPETR</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; background: #7570b3; display: inline-block; flex-shrink: 0"></span>BEVFormer</span><span style="color: #4a463f; font-size: 17px">bars and whiskers: 95% paired scene-bootstrap intervals</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 20px; font-weight: 700">(a) Objects still missed after restoration</div>
+<svg aria-label="Share of continuing clean-detected objects still missed after restoration, by outage duration and model" role="img" style="font-family: Inter, system-ui, sans-serif" viewbox="0 0 600 250" width="100%">
+<line stroke="#1c1b18" stroke-width="1.5" x1="60" x2="590" y1="196.0" y2="196.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="201.0">0.0</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="139.8" y2="139.8"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="144.8">0.1</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="83.5" y2="83.5"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="88.5">0.2</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="27.2" y2="27.2"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="32.2">0.3</text>
+<polyline fill="none" points="120.0,182.3 325.0,159.7 530.0,130.5" stroke="#1b9e77" stroke-width="3"></polyline>
+<polyline fill="none" points="120.0,169.4 325.0,134.2 530.0,80.5" stroke="#d95f02" stroke-width="3"></polyline>
+<polyline fill="none" points="120.0,154.2 325.0,133.1 530.0,98.0" stroke="#7570b3" stroke-width="3"></polyline>
+<line stroke="#1c1b18" stroke-width="2" x1="111.0" x2="111.0" y1="193.1" y2="169.9"></line><line stroke="#1c1b18" stroke-width="2" x1="106.0" x2="116.0" y1="193.1" y2="193.1"></line><line stroke="#1c1b18" stroke-width="2" x1="106.0" x2="116.0" y1="169.9" y2="169.9"></line>
+<circle cx="111.0" cy="182.3" fill="#1b9e77" r="5"></circle>
+<line stroke="#1c1b18" stroke-width="2" x1="316.0" x2="316.0" y1="177.5" y2="138.7"></line><line stroke="#1c1b18" stroke-width="2" x1="311.0" x2="321.0" y1="177.5" y2="177.5"></line><line stroke="#1c1b18" stroke-width="2" x1="311.0" x2="321.0" y1="138.7" y2="138.7"></line>
+<circle cx="316.0" cy="159.7" fill="#1b9e77" r="5"></circle>
+<line stroke="#1c1b18" stroke-width="2" x1="521.0" x2="521.0" y1="152.5" y2="105.9"></line><line stroke="#1c1b18" stroke-width="2" x1="516.0" x2="526.0" y1="152.5" y2="152.5"></line><line stroke="#1c1b18" stroke-width="2" x1="516.0" x2="526.0" y1="105.9" y2="105.9"></line>
+<circle cx="521.0" cy="130.5" fill="#1b9e77" r="5"></circle>
+<line stroke="#1c1b18" stroke-width="2" x1="120.0" x2="120.0" y1="184.8" y2="150.1"></line><line stroke="#1c1b18" stroke-width="2" x1="115.0" x2="125.0" y1="184.8" y2="184.8"></line><line stroke="#1c1b18" stroke-width="2" x1="115.0" x2="125.0" y1="150.1" y2="150.1"></line>
+<circle cx="120.0" cy="169.4" fill="#d95f02" r="5"></circle>
+<line stroke="#1c1b18" stroke-width="2" x1="325.0" x2="325.0" y1="161.3" y2="102.2"></line><line stroke="#1c1b18" stroke-width="2" x1="320.0" x2="330.0" y1="161.3" y2="161.3"></line><line stroke="#1c1b18" stroke-width="2" x1="320.0" x2="330.0" y1="102.2" y2="102.2"></line>
+<circle cx="325.0" cy="134.2" fill="#d95f02" r="5"></circle>
+<line stroke="#1c1b18" stroke-width="2" x1="530.0" x2="530.0" y1="114.6" y2="45.8"></line><line stroke="#1c1b18" stroke-width="2" x1="525.0" x2="535.0" y1="114.6" y2="114.6"></line><line stroke="#1c1b18" stroke-width="2" x1="525.0" x2="535.0" y1="45.8" y2="45.8"></line>
+<circle cx="530.0" cy="80.5" fill="#d95f02" r="5"></circle>
+<line stroke="#1c1b18" stroke-width="2" x1="129.0" x2="129.0" y1="175.8" y2="129.3"></line><line stroke="#1c1b18" stroke-width="2" x1="124.0" x2="134.0" y1="175.8" y2="175.8"></line><line stroke="#1c1b18" stroke-width="2" x1="124.0" x2="134.0" y1="129.3" y2="129.3"></line>
+<circle cx="129.0" cy="154.2" fill="#7570b3" r="5"></circle>
+<line stroke="#1c1b18" stroke-width="2" x1="334.0" x2="334.0" y1="160.6" y2="103.4"></line><line stroke="#1c1b18" stroke-width="2" x1="329.0" x2="339.0" y1="160.6" y2="160.6"></line><line stroke="#1c1b18" stroke-width="2" x1="329.0" x2="339.0" y1="103.4" y2="103.4"></line>
+<circle cx="334.0" cy="133.1" fill="#7570b3" r="5"></circle>
+<line stroke="#1c1b18" stroke-width="2" x1="539.0" x2="539.0" y1="130.3" y2="62.2"></line><line stroke="#1c1b18" stroke-width="2" x1="534.0" x2="544.0" y1="130.3" y2="130.3"></line><line stroke="#1c1b18" stroke-width="2" x1="534.0" x2="544.0" y1="62.2" y2="62.2"></line>
+<circle cx="539.0" cy="98.0" fill="#7570b3" r="5"></circle>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="120.0" y="222">0.5 s outage</text>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="325.0" y="222">1 s outage</text>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="530.0" y="222">2 s outage</text>
+<line stroke="#1c1b18" stroke-width="1.5" x1="60" x2="590" y1="196" y2="196"></line></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 20px; font-weight: 700">(b) Paired precision change (outage − clean)</div>
+<svg aria-label="Paired change in precision during the outage, outage minus clean, by outage duration and model, with 95 percent intervals" role="img" style="font-family: Inter, system-ui, sans-serif" viewbox="0 0 600 250" width="100%">
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="160.0" y2="160.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="165.0">-0.10</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="115.0" y2="115.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="120.0">-0.05</text>
+<line stroke="#1c1b18" stroke-width="1.5" x1="60" x2="590" y1="70.0" y2="70.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="75.0">0.00</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="25.0" y2="25.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="30.0">0.05</text>
+<rect fill="#1b9e77" height="2.9" width="40" x="81.3" y="67.1"></rect><line stroke="#1c1b18" stroke-width="2" x1="101.3" x2="101.3" y1="104.5" y2="29.9"></line><line stroke="#1c1b18" stroke-width="2" x1="96.3" x2="106.3" y1="104.5" y2="104.5"></line><line stroke="#1c1b18" stroke-width="2" x1="96.3" x2="106.3" y1="29.9" y2="29.9"></line>
+<rect fill="#d95f02" height="54.8" width="40" x="128.3" y="70.0"></rect><line stroke="#1c1b18" stroke-width="2" x1="148.3" x2="148.3" y1="161.7" y2="90.4"></line><line stroke="#1c1b18" stroke-width="2" x1="143.3" x2="153.3" y1="161.7" y2="161.7"></line><line stroke="#1c1b18" stroke-width="2" x1="143.3" x2="153.3" y1="90.4" y2="90.4"></line>
+<rect fill="#7570b3" height="20.3" width="40" x="175.3" y="70.0"></rect><line stroke="#1c1b18" stroke-width="2" x1="195.3" x2="195.3" y1="143.7" y2="44.1"></line><line stroke="#1c1b18" stroke-width="2" x1="190.3" x2="200.3" y1="143.7" y2="143.7"></line><line stroke="#1c1b18" stroke-width="2" x1="190.3" x2="200.3" y1="44.1" y2="44.1"></line>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="148.3" y="222">0.5 s outage</text>
+<rect fill="#1b9e77" height="36.3" width="40" x="258.0" y="70.0"></rect><line stroke="#1c1b18" stroke-width="2" x1="278.0" x2="278.0" y1="150.0" y2="67.5"></line><line stroke="#1c1b18" stroke-width="2" x1="273.0" x2="283.0" y1="150.0" y2="150.0"></line><line stroke="#1c1b18" stroke-width="2" x1="273.0" x2="283.0" y1="67.5" y2="67.5"></line>
+<rect fill="#d95f02" height="70.1" width="40" x="305.0" y="70.0"></rect><line stroke="#1c1b18" stroke-width="2" x1="325.0" x2="325.0" y1="178.5" y2="105.0"></line><line stroke="#1c1b18" stroke-width="2" x1="320.0" x2="330.0" y1="178.5" y2="178.5"></line><line stroke="#1c1b18" stroke-width="2" x1="320.0" x2="330.0" y1="105.0" y2="105.0"></line>
+<rect fill="#7570b3" height="22.0" width="40" x="352.0" y="70.0"></rect><line stroke="#1c1b18" stroke-width="2" x1="372.0" x2="372.0" y1="145.1" y2="47.7"></line><line stroke="#1c1b18" stroke-width="2" x1="367.0" x2="377.0" y1="145.1" y2="145.1"></line><line stroke="#1c1b18" stroke-width="2" x1="367.0" x2="377.0" y1="47.7" y2="47.7"></line>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="325.0" y="222">1 s outage</text>
+<rect fill="#1b9e77" height="65.0" width="40" x="434.7" y="70.0"></rect><line stroke="#1c1b18" stroke-width="2" x1="454.7" x2="454.7" y1="178.1" y2="98.9"></line><line stroke="#1c1b18" stroke-width="2" x1="449.7" x2="459.7" y1="178.1" y2="178.1"></line><line stroke="#1c1b18" stroke-width="2" x1="449.7" x2="459.7" y1="98.9" y2="98.9"></line>
+<rect fill="#d95f02" height="68.6" width="40" x="481.7" y="70.0"></rect><line stroke="#1c1b18" stroke-width="2" x1="501.7" x2="501.7" y1="178.2" y2="101.6"></line><line stroke="#1c1b18" stroke-width="2" x1="496.7" x2="506.7" y1="178.2" y2="178.2"></line><line stroke="#1c1b18" stroke-width="2" x1="496.7" x2="506.7" y1="101.6" y2="101.6"></line>
+<rect fill="#7570b3" height="3.0" width="40" x="528.7" y="70.0"></rect><line stroke="#1c1b18" stroke-width="2" x1="548.7" x2="548.7" y1="116.4" y2="36.8"></line><line stroke="#1c1b18" stroke-width="2" x1="543.7" x2="553.7" y1="116.4" y2="116.4"></line><line stroke="#1c1b18" stroke-width="2" x1="543.7" x2="553.7" y1="36.8" y2="36.8"></line>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="501.7" y="222">2 s outage</text>
+</svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 20px; font-weight: 700">(c) Recall loss per class, 2 s outage</div>
+<svg aria-label="Recall loss per class for a 2 second outage, classes with at least 200 eligible objects, with 95 percent intervals" role="img" style="font-family: Inter, system-ui, sans-serif" viewbox="0 0 600 250" width="100%">
+<line stroke="#1c1b18" stroke-width="1.5" x1="60" x2="590" y1="178.0" y2="178.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="183.0">0.0</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="142.0" y2="142.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="147.0">0.1</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="106.0" y2="106.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="111.0">0.2</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="70.0" y2="70.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="75.0">0.3</text>
+<line stroke="#d8d4cb" stroke-width="1" x1="60" x2="590" y1="34.0" y2="34.0"></line><text fill="#4a463f" font-size="15" text-anchor="end" x="52" y="39.0">0.4</text>
+<rect fill="#1b9e77" height="112.1" width="24" x="73.0" y="65.9"></rect><line stroke="#1c1b18" stroke-width="2" x1="85.0" x2="85.0" y1="83.9" y2="48.1"></line><line stroke="#1c1b18" stroke-width="2" x1="80.0" x2="90.0" y1="83.9" y2="83.9"></line><line stroke="#1c1b18" stroke-width="2" x1="80.0" x2="90.0" y1="48.1" y2="48.1"></line>
+<rect fill="#d95f02" height="69.3" width="24" x="101.0" y="108.7"></rect><line stroke="#1c1b18" stroke-width="2" x1="113.0" x2="113.0" y1="122.8" y2="93.3"></line><line stroke="#1c1b18" stroke-width="2" x1="108.0" x2="118.0" y1="122.8" y2="122.8"></line><line stroke="#1c1b18" stroke-width="2" x1="108.0" x2="118.0" y1="93.3" y2="93.3"></line>
+<rect fill="#7570b3" height="125.1" width="24" x="129.0" y="52.9"></rect><line stroke="#1c1b18" stroke-width="2" x1="141.0" x2="141.0" y1="68.8" y2="36.1"></line><line stroke="#1c1b18" stroke-width="2" x1="136.0" x2="146.0" y1="68.8" y2="68.8"></line><line stroke="#1c1b18" stroke-width="2" x1="136.0" x2="146.0" y1="36.1" y2="36.1"></line>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="113.0" y="222">car</text>
+<rect fill="#1b9e77" height="50.5" width="24" x="179.0" y="127.5"></rect><line stroke="#1c1b18" stroke-width="2" x1="191.0" x2="191.0" y1="156.2" y2="96.4"></line><line stroke="#1c1b18" stroke-width="2" x1="186.0" x2="196.0" y1="156.2" y2="156.2"></line><line stroke="#1c1b18" stroke-width="2" x1="186.0" x2="196.0" y1="96.4" y2="96.4"></line>
+<rect fill="#d95f02" height="25.2" width="24" x="207.0" y="152.8"></rect><line stroke="#1c1b18" stroke-width="2" x1="219.0" x2="219.0" y1="190.7" y2="115.8"></line><line stroke="#1c1b18" stroke-width="2" x1="214.0" x2="224.0" y1="190.7" y2="190.7"></line><line stroke="#1c1b18" stroke-width="2" x1="214.0" x2="224.0" y1="115.8" y2="115.8"></line>
+<rect fill="#7570b3" height="79.1" width="24" x="235.0" y="98.9"></rect><line stroke="#1c1b18" stroke-width="2" x1="247.0" x2="247.0" y1="130.3" y2="65.1"></line><line stroke="#1c1b18" stroke-width="2" x1="242.0" x2="252.0" y1="130.3" y2="130.3"></line><line stroke="#1c1b18" stroke-width="2" x1="242.0" x2="252.0" y1="65.1" y2="65.1"></line>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="219.0" y="222">truck</text>
+<rect fill="#1b9e77" height="62.7" width="24" x="285.0" y="115.3"></rect><line stroke="#1c1b18" stroke-width="2" x1="297.0" x2="297.0" y1="141.1" y2="93.3"></line><line stroke="#1c1b18" stroke-width="2" x1="292.0" x2="302.0" y1="141.1" y2="141.1"></line><line stroke="#1c1b18" stroke-width="2" x1="292.0" x2="302.0" y1="93.3" y2="93.3"></line>
+<rect fill="#d95f02" height="55.2" width="24" x="313.0" y="122.8"></rect><line stroke="#1c1b18" stroke-width="2" x1="325.0" x2="325.0" y1="147.6" y2="102.4"></line><line stroke="#1c1b18" stroke-width="2" x1="320.0" x2="330.0" y1="147.6" y2="147.6"></line><line stroke="#1c1b18" stroke-width="2" x1="320.0" x2="330.0" y1="102.4" y2="102.4"></line>
+<rect fill="#7570b3" height="67.7" width="24" x="341.0" y="110.3"></rect><line stroke="#1c1b18" stroke-width="2" x1="353.0" x2="353.0" y1="135.0" y2="88.7"></line><line stroke="#1c1b18" stroke-width="2" x1="348.0" x2="358.0" y1="135.0" y2="135.0"></line><line stroke="#1c1b18" stroke-width="2" x1="348.0" x2="358.0" y1="88.7" y2="88.7"></line>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="325.0" y="222">barrier</text>
+<rect fill="#1b9e77" height="49.1" width="24" x="391.0" y="128.9"></rect><line stroke="#1c1b18" stroke-width="2" x1="403.0" x2="403.0" y1="146.2" y2="109.3"></line><line stroke="#1c1b18" stroke-width="2" x1="398.0" x2="408.0" y1="146.2" y2="146.2"></line><line stroke="#1c1b18" stroke-width="2" x1="398.0" x2="408.0" y1="109.3" y2="109.3"></line>
+<rect fill="#d95f02" height="42.7" width="24" x="419.0" y="135.3"></rect><line stroke="#1c1b18" stroke-width="2" x1="431.0" x2="431.0" y1="151.3" y2="115.7"></line><line stroke="#1c1b18" stroke-width="2" x1="426.0" x2="436.0" y1="151.3" y2="151.3"></line><line stroke="#1c1b18" stroke-width="2" x1="426.0" x2="436.0" y1="115.7" y2="115.7"></line>
+<rect fill="#7570b3" height="56.8" width="24" x="447.0" y="121.2"></rect><line stroke="#1c1b18" stroke-width="2" x1="459.0" x2="459.0" y1="140.2" y2="99.8"></line><line stroke="#1c1b18" stroke-width="2" x1="454.0" x2="464.0" y1="140.2" y2="140.2"></line><line stroke="#1c1b18" stroke-width="2" x1="454.0" x2="464.0" y1="99.8" y2="99.8"></line>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="431.0" y="222">pedestrian</text>
+<rect fill="#1b9e77" height="75.0" width="24" x="497.0" y="103.0"></rect><line stroke="#1c1b18" stroke-width="2" x1="509.0" x2="509.0" y1="127.9" y2="80.0"></line><line stroke="#1c1b18" stroke-width="2" x1="504.0" x2="514.0" y1="127.9" y2="127.9"></line><line stroke="#1c1b18" stroke-width="2" x1="504.0" x2="514.0" y1="80.0" y2="80.0"></line>
+<rect fill="#d95f02" height="31.7" width="24" x="525.0" y="146.3"></rect><line stroke="#1c1b18" stroke-width="2" x1="537.0" x2="537.0" y1="175.3" y2="119.2"></line><line stroke="#1c1b18" stroke-width="2" x1="532.0" x2="542.0" y1="175.3" y2="175.3"></line><line stroke="#1c1b18" stroke-width="2" x1="532.0" x2="542.0" y1="119.2" y2="119.2"></line>
+<rect fill="#7570b3" height="32.8" width="24" x="553.0" y="145.2"></rect><line stroke="#1c1b18" stroke-width="2" x1="565.0" x2="565.0" y1="163.2" y2="124.0"></line><line stroke="#1c1b18" stroke-width="2" x1="560.0" x2="570.0" y1="163.2" y2="163.2"></line><line stroke="#1c1b18" stroke-width="2" x1="560.0" x2="570.0" y1="124.0" y2="124.0"></line>
+<text fill="#1c1b18" font-size="16" font-weight="600" text-anchor="middle" x="537.0" y="222">cone</text>
+</svg>
+</div>
+</div>
+<div style="font-size: 18px; line-height: 1.4">(a) Share of <i>all</i> continuing objects that the clean run detected but the outage run missed both during and after the blackout: 2–12% for SparseBEV, 5–21% for StreamPETR and 7–17% for BEVFormer. After a 2 s outage, StreamPETR still misses 38 of 185 continuing objects (21%), or 30% of the 127 objects it missed during the blackout. <b>StreamPETR has the largest persisting share.</b> (b) Precision drops for StreamPETR at all durations and for SparseBEV after 2 s outages; their intervals exclude zero. BEVFormer shows no clear change. (c) Cars account for the largest loss. We omit classes with fewer than 200 objects; the 62 buses are too few for a reliable ranking.</div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 640px; column-gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">G · What an outage looks like: SparseBEV, 2 s</div>
+<img alt="SparseBEV through a 2 second front-camera outage: CAM_FRONT frames with projected ground-truth objects above, bird's-eye view below, at the last pre-outage frame, the last frame during the outage, 1.0 s and 3.5 s after restoration" src="qual_strip.png" style="width: 100%; height: auto; display: block"/>
+<div style="font-size: 18px; line-height: 1.4">This example met our preset rule: recovery began at the first observed bin. Images show exactly what the model received. Green objects are detected in both runs; red objects are missed only in the outage run; grey objects are missed in both. Objects lost during the blackout are detected again once the image returns.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; font-weight: 700; border-bottom: 3px solid #1c1b18; padding-bottom: 6px">What we learned and what to test next</div>
+<div style="display: flex; flex-direction: column; gap: 9px; font-size: 19px; line-height: 1.35">
+<div><b>Takeaways.</b></div>
+<div>• A 0.5–2 s front-camera outage costs every model 9–22 points of front-region recall; StreamPETR loses least, BEVFormer most.</div>
+<div>• Pooled recall is back inside the 0.05 margin from the first restored bin, except SparseBEV and StreamPETR at 0.0 s after 2 s outages.</div>
+<div>• Average recall recovers, but 2–21% of continuing objects remain missed. Precision also drops for StreamPETR and, after 2 s outages, SparseBEV.</div>
+<div>• Most recall loss occurs during the outage. This motivates testing fallback cameras and explicit handling of blank inputs; we have not tested either intervention.</div>
+<div style="margin-top: 4px"><b>Limits.</b> Black images represent one type of failure. The models differ in more than architecture, so we cannot isolate the effect of memory design. Fixed-threshold recall does not measure box quality. Small object counts often leave gaps in event follow-up.</div>
+<div><b>Next.</b> Test frozen frames and failures in other cameras, then compare memory resets and masking of blank inputs. Use sweeps to measure recovery below 0.5 s and repeat on another dataset.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- REFERENCES -->
+<div style="padding: 26px 48px 0 48px; font-size: 16px; line-height: 1.35; color: #4a463f">Data and models: <b>nuScenes</b> (Caesar et al., CVPR 2020) · <b>BEVFormer</b> (Li et al., ECCV 2022) · <b>StreamPETR</b> (Wang et al., ICCV 2023) · <b>SparseBEV</b> (Liu et al., ICCV 2023). Released checkpoints, no retraining.</div>
+<!-- FOOTER -->
+<div style="margin-top: 22px; background: #1c1b18; color: #e8e2d2; padding: 16px 48px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 40px; font-size: 18px; line-height: 1.35">
+<div><b style="color: #ffffff">Comparison limits.</b> These results compare complete systems. Baseline recall, score thresholds, image resolution, pretraining, query counts and memory differ. Models may have seen the pilot calibration scenes during training. Intervals reflect scene sampling only.</div>
+<div style="display: flex; flex-direction: row; align-items: center; gap: 22px; white-space: nowrap; text-align: right"><div>Code and results<br/><b style="color: #ffffff">github.com/JoonHan-v3/<br/>camera-failure-recovery</b></div><svg aria-label="QR code linking to the project repository on GitHub" height="132" role="img" style="display: block; flex-shrink: 0" viewbox="0 0 37 37" width="132"><rect fill="#ffffff" height="37" width="37"></rect><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM34 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM24 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM34 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM33 15h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM32 23h1v1h-1zM34 23h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM18 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM16 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM29 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM24 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM34 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1z" fill="#1c1b18"></path></svg></div>
+</div>
+</div>
+</x-dc>
+<script data-dc-script="" data-props='{"$preview":{"width":2000,"height":3750}}' type="text/x-dc">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
